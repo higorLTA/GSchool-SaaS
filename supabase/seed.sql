@@ -42,3 +42,23 @@ from public.institution_users iu
 join public.institutions i on i.id = iu.institution_id
 join auth.users u on u.id = iu.profile_id
 order by i.name, iu.role;
+
+-- ------------------------------------------------------------
+-- Usuária com vínculo em DUAS escolas (testa a tela de escolha).
+-- Pré-requisito: criar antes no painel (Authentication → Add user,
+-- marcar "Auto Confirm User") o usuário secretaria.ab@teste.dev.
+-- Somente gschool-dev.
+-- ------------------------------------------------------------
+update public.profiles
+set full_name = 'Sara Multiescola'
+where id = (select id from auth.users where email = 'secretaria.ab@teste.dev');
+
+insert into public.institution_users (institution_id, profile_id, role)
+select i.id, u.id, v.role::public.app_role
+from (values
+  ('Escola Fictícia A', 'secretary'),
+  ('Escola Fictícia B', 'teacher')
+) as v(school_name, role)
+join public.institutions i on i.name = v.school_name
+join auth.users u on u.email = 'secretaria.ab@teste.dev'
+on conflict (institution_id, profile_id, role) do nothing;
