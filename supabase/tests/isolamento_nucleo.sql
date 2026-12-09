@@ -18,9 +18,9 @@ select
 
 do $$
 begin
-  if current_setting('test.dir_a', true) is null
-     or current_setting('test.prof_a', true) is null
-     or current_setting('test.prof_b', true) is null then
+  if nullif(current_setting('test.dir_a', true), '') is null
+     or nullif(current_setting('test.prof_a', true), '') is null
+     or nullif(current_setting('test.prof_b', true), '') is null then
     raise exception 'FALHOU: usuários de teste não encontrados. Crie os usuários e rode o seed.sql antes.';
   end if;
 end $$;

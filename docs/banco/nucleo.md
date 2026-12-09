@@ -17,7 +17,7 @@ erDiagram
     INSTITUTIONS {
         uuid id PK
         text name
-        text cnpj UK "14 dígitos"
+        text cnpj UK "14 caracteres (alfanumérico)"
         text city
         char state "UF"
         text status "active | suspended | canceled"
@@ -57,7 +57,7 @@ erDiagram
 
 | Tabela | Para que serve |
 |---|---|
-| `institutions` | Escolas clientes. CNPJ obrigatório (só dígitos). `status` controla se a escola está ativa, suspensa (ex.: inadimplência) ou cancelada. |
+| `institutions` | Escolas clientes. CNPJ obrigatório, sem máscara (numérico ou alfanumérico, letras maiúsculas). `status` controla se a escola está ativa, suspensa (ex.: inadimplência) ou cancelada. |
 | `profiles` | Dados de cada usuário, 1 para 1 com `auth.users` (criado automaticamente no cadastro). Apagar o usuário apaga o perfil e os vínculos (LGPD). |
 | `institution_users` | Vínculo pessoa × escola × papel (`director`, `secretary`, `teacher`, `finance`, `guardian`). Uma pessoa pode ter vários papéis e várias escolas. `active = false` tira o acesso sem apagar o histórico. |
 | `audit_logs` | Quem alterou o quê e quando (antes/depois em JSON). Gravado só por trigger; ninguém altera ou apaga pela API. |
